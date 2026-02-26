@@ -1,0 +1,81 @@
+services:
+  eureka-server:
+    build: ./eureka-server
+    container_name: eureka-server
+    hostname: eureka-server
+    ports:
+      - "8761:8761"
+    networks:
+      - relatos-net
+
+  ms-books-catalogue:
+    build: ./ms-books-catalogue
+    container_name: ms-books-catalogue
+    hostname: ms-books-catalogue
+    environment:
+      EUREKA_URL: http://eureka-server:8761/eureka
+    ports:
+      - "8082:8082"
+    depends_on:
+      - eureka-server
+    networks:
+      - relatos-net
+
+  ms-books-payments:
+    build: ./ms-books-payments
+    container_name: ms-books-payments
+    hostname: ms-books-payments
+    environment:
+      EUREKA_URL: http://eureka-server:8761/eureka
+      CATALOGUE_URL: http://api-gateway:8762/ms-books-catalogue
+      CATALOGUE_URL_FALLBACK: http://ms-books-catalogue:8082
+    ports:
+      - "8083:8083"
+    depends_on:
+      - eureka-server
+    networks:
+      - relatos-net
+
+  ms-books-search:
+    build: ./ms-books-search
+    container_name: ms-books-search
+    hostname: ms-books-search
+    environment:
+      EUREKA_URL: http://eureka-server:8761/eureka
+      SERVER_FULL_ADDRESS: http://localhost:8086
+    ports:
+      - "8086:8086"
+    depends_on:
+      - eureka-server
+    networks:
+      - relatos-net
+
+  api-gateway:
+    build: ./api-gateway
+    container_name: api-gateway
+    hostname: api-gateway
+    environment:
+      EUREKA_URL: http://eureka-server:8761/eureka
+      ALLOWED_ORIGINS: http://localhost:*
+      CATALOGUE_URL: http://ms-books-catalogue:8082
+      PAYMENTS_URL: http://ms-books-payments:8083
+    ports:
+      - "8762:8762"
+    depends_on:
+      - eureka-server
+    networks:
+      - relatos-net
+
+  frontend:
+    build: ./front-end-relatos
+    container_name: frontend-relatos
+    ports:
+      - "3000:80"
+    depends_on:
+      - api-gateway
+    networks:
+      - relatos-net
+
+networks:
+  relatos-net:
+    driver: bridge

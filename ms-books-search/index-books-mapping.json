@@ -1,0 +1,51 @@
+{
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 1
+  },
+  "mappings": {
+    "properties": {
+      "idBook": {
+        "type": "long"
+      },
+      "name": {
+        "type": "text",
+        "fields": {
+          "keyword": {
+            "type": "keyword"
+          },
+          "autocomplete": {
+            "type": "search_as_you_type"
+          }
+        }
+      },
+      "author": {
+        "type": "text",
+        "fields": {
+          "keyword": {
+            "type": "keyword"
+          }
+        }
+      },
+      "category": {
+        "type": "keyword"
+      },
+      "description": {
+        "type": "text"
+      },
+      "publicationDate": {
+        "type": "date",
+        "format": "yyyy-MM-dd"
+      },
+      "rating": {
+        "type": "integer"
+      },
+      "price": {
+        "type": "double"
+      },
+      "isbn": {
+        "type": "keyword"
+      }
+    }
+  }
+}

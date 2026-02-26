@@ -1,0 +1,108 @@
+# =========================
+# Java / Maven
+# =========================
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+*.log
+*.ctxt
+.mtj.tmp/
+hs_err_pid*
+replay_pid*
+*.iml
+.idea/
+.idea/**/workspace.xml
+.idea/**/tasks.xml
+.idea/**/usage.statistics.xml
+.idea/**/dictionaries
+.idea/**/shelf
+*.ipr
+*.iws
+.classpath
+.project
+.settings/
+.factorypath
+.springBeans
+.sts4-cache
+
+# =========================
+# Node / Frontend
+# =========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+dist/
+dist-ssr/
+build/
+.vite
+*.tsbuildinfo
+.npm
+.eslintcache
+.cache
+.parcel-cache
+.next/
+out/
+.nuxt/
+*.tgz
+.yarn-integrity
+.pnp
+.pnp.js
+
+# =========================
+# Entorno y secretos
+# =========================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.local
+application-local.yml
+application-local.properties
+
+# =========================
+# Sistema operativo
+# =========================
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.Spotlight-V100
+.Trashes
+
+# =========================
+# Editor / temporal
+# =========================
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*.swo
+*~
+tmp/
+temp/
+*.tmp
+*.bak
+*.orig
+
+# =========================
+# Tests y cobertura
+# =========================
+coverage/
+*.lcov
+.nyc_output/
+*.exec
+
+# =========================
+# H2 / bases de datos locales (opcional)
+# =========================
+# *.db
+# *.mv.db
