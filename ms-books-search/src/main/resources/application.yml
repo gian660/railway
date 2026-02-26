@@ -1,6 +1,6 @@
 server:
-  port: 8086
-  fullAddress: ${SERVER_FULL_ADDRESS:http://localhost:8086}
+  port: ${PORT:8086}
+  fullAddress: ${SERVER_FULL_ADDRESS:http://localhost:${PORT:8086}}
 
 spring:
   application:
@@ -16,13 +16,13 @@ eureka:
 
 ## Elasticsearch config
 elasticsearch:
-  host: relatos-de-papel-1mbmgsbr.us-east-1.bonsaisearch.net
+  host: ${ELASTICSEARCH_HOST:localhost}
   credentials:
-    user: 87d725639b
-    password: 448402079e947ef1ac53
+    user: ${ELASTICSEARCH_USER:}
+    password: ${ELASTICSEARCH_PASSWORD:}
 
 catalogue:
-  base-url: ${CATALOGUE_BASE_URL:http://localhost:8762/ms-books-catalogue}
+  base-url: ${CATALOGUE_BASE_URL:http://api-gateway:8762/ms-books-catalogue}
 
 logging:
   level:

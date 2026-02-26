@@ -20,8 +20,8 @@ public class CatalogueFallbackClient {
 
     public CatalogueFallbackClient(
             RestTemplate restTemplate,
-            @Value("${CATALOGUE_URL:http://127.0.0.1:8762/ms-books-catalogue}") String primaryUrl,
-            @Value("${CATALOGUE_URL_FALLBACK:http://127.0.0.1:8082}") String fallbackUrl
+            @Value("${CATALOGUE_URL:http://api-gateway:8762/ms-books-catalogue}") String primaryUrl,
+            @Value("${CATALOGUE_URL_FALLBACK:http://ms-books-catalogue:8082}") String fallbackUrl
     ) {
         this.restTemplate = restTemplate;
         this.primaryUrl = trimTrailingSlash(primaryUrl);

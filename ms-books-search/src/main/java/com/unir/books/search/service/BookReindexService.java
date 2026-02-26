@@ -22,7 +22,7 @@ import java.util.List;
 @Slf4j
 public class BookReindexService {
 
-    @Value("${catalogue.base-url:http://localhost:8762/ms-books-catalogue}")
+    @Value("${catalogue.base-url:http://api-gateway:8762/ms-books-catalogue}")
     private String catalogueBaseUrl;
 
     private final BookRepository bookRepository;

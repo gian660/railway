@@ -1,6 +1,6 @@
 const normalizeBaseUrl = (value) => value.replace(/\/+$/, '')
 
-const rawBaseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8762'
+const rawBaseUrl = import.meta.env.VITE_API_BASE_URL || ''
 const API_BASE_URL = normalizeBaseUrl(rawBaseUrl)
 
 const buildUrl = (path) => `${API_BASE_URL}${path.startsWith('/') ? '' : '/'}${path}`

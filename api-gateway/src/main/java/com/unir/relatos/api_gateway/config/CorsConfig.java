@@ -13,7 +13,7 @@ import org.springframework.web.cors.reactive.UrlBasedCorsConfigurationSource;
 @Configuration
 public class CorsConfig {
 
-    @Value("${ALLOWED_ORIGINS:http://localhost:*}")
+    @Value("${ALLOWED_ORIGINS:*}")
     private String allowedOrigins;
 
     @Bean
